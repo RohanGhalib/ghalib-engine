@@ -1,0 +1,25 @@
+{
+  "theme": "urdu-editorial",
+  "meta": {
+    "title": "Projects | Rohan Ghalib",
+    "description": "Selected software systems, open-source work, and digital experiments."
+  },
+  "blocks": [
+    {
+      "id": "b-projects-header",
+      "type": "page-header",
+      "props": {
+        "title": "Selected Works",
+        "subtitle": "Software systems, interactive canvases, and community platforms."
+      }
+    },
+    {
+      "id": "b-projects-all",
+      "type": "project-grid",
+      "props": {
+        "showFilters": true,
+        "limit": 50
+      }
+    }
+  ]
+}

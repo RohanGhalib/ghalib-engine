@@ -1,0 +1,57 @@
+{
+  "name": "Muhammad Rohan Ghalib",
+  "preferredName": "غالب",
+  "preferredNameNote": "پیار سے غالب کہتے ہیں۔",
+  "role": "Designer & Full-Stack Developer",
+  "location": "Bahawalpur, Pakistan",
+  "heroQuote": "YOU ARE THE WAY & THE WAYFARERS.",
+  "heroQuoteUrdu": "تو ہی منزل ہے اور تو ہی مسافر۔",
+  "bioLayers": [
+    {
+      "layer": 1,
+      "title": "Orientation",
+      "text": "I am a developer and designer from Bahawalpur. 18. I build things for a living and think too much as a hobby, or maybe the other way around, I am not sure anymore."
+    },
+    {
+      "layer": 2,
+      "title": "Exploratory Affective",
+      "text": "I move between things. Technical, philosophical, creative..... it never feels like switching, just continuing. I care a lot about where I am from, more than I used to admit. That shows up in the work whether I intend it to or not."
+    },
+    {
+      "layer": 3,
+      "title": "Affective Exchange",
+      "text": "I'm probably better understood by what I make than what I say about myself. Which is maybe why writing a bio is difficult."
+    },
+    {
+      "layer": 4,
+      "title": "Vulnerability",
+      "text": "Writing a biography means deciding what version of yourself to present. I'm never sure I've chosen right."
+    }
+  ],
+  "skills": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "Tailwind CSS",
+    "Server-Driven UI",
+    "PostgreSQL",
+    "Figma",
+    "Typography & Nastaliq",
+    "Audio & Canvas Architecture"
+  ],
+  "socials": [
+    { "platform": "GitHub", "url": "https://github.com/RohanGhalib" },
+    { "platform": "Twitter / X", "url": "https://x.com/rohanghalib" },
+    { "platform": "LinkedIn", "url": "https://linkedin.com/in/rohanghalib" },
+    { "platform": "Spotify", "url": "https://open.spotify.com" }
+  ],
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "Projects", "path": "/projects" },
+    { "label": "Essays", "path": "/articles" },
+    { "label": "Bookshelf", "path": "/bookshelf" },
+    { "label": "Design", "path": "/design" }
+  ]
+}

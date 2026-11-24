@@ -1,0 +1,30 @@
+{
+  "id": "noir",
+  "name": "Noir Ghalib",
+  "mode": "dark",
+  "colors": {
+    "background": "#141111",
+    "foreground": "#F2EFE9",
+    "primary": "#B32A1C",
+    "secondary": "#810100",
+    "accent": "#D34C26",
+    "cardBg": "#1B1717",
+    "cardBorder": "rgba(255, 255, 255, 0.1)",
+    "borderColor": "rgba(255, 255, 255, 0.12)",
+    "cotton": "#EDEBDD",
+    "cherryRed": "#B32A1C",
+    "maroon": "#810100",
+    "noirBlack": "#141111"
+  },
+  "fonts": {
+    "body": "'Apple Garamond', 'Garamond', 'Noto Nastaliq Urdu', serif",
+    "heading": "'Apple Garamond', 'Garamond', serif",
+    "urdu": "'Noto Nastaliq Urdu', serif",
+    "display": "'Great Vibes', cursive"
+  },
+  "decorations": {
+    "backgroundImage": "/bgmaroon.png",
+    "backgroundOpacity": 0.25,
+    "backgroundBlur": "12px"
+  }
+}

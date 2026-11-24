@@ -1,0 +1,30 @@
+{
+  "id": "urdu-editorial",
+  "name": "Urdu Editorial",
+  "mode": "light",
+  "colors": {
+    "background": "#EDEBDD",
+    "foreground": "#1B1717",
+    "primary": "#810100",
+    "secondary": "#630000",
+    "accent": "#810100",
+    "cardBg": "#EDEBDD",
+    "cardBorder": "rgba(27, 23, 23, 0.12)",
+    "borderColor": "rgba(27, 23, 23, 0.15)",
+    "cotton": "#EDEBDD",
+    "cherryRed": "#810100",
+    "maroon": "#630000",
+    "noirBlack": "#1B1717"
+  },
+  "fonts": {
+    "body": "'Apple Garamond', 'Garamond', 'Noto Nastaliq Urdu', serif",
+    "heading": "'Apple Garamond', 'Garamond', serif",
+    "urdu": "'Noto Nastaliq Urdu', serif",
+    "display": "'Great Vibes', cursive"
+  },
+  "decorations": {
+    "backgroundImage": "/bg.jpg",
+    "backgroundOpacity": 0.4,
+    "backgroundBlur": "8px"
+  }
+}

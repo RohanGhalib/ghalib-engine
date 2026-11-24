@@ -1,0 +1,21 @@
+# Python & Virtual Environments
+__pycache__/
+*.pyc
+.env
+backend/.env
+.venv/
+env/
+
+# Node & Build artifacts
+node_modules/
+dist/
+.next/
+.cache/
+
+# The Obsidian vault has its own dedicated repo (github.com/RohanGhalib/notes)
+/vault/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,25 @@
+{
+  "theme": "urdu-editorial",
+  "meta": {
+    "title": "Design & Visuals | Rohan Ghalib",
+    "description": "Visual layouts, architectural photography, and calligraphy specimens."
+  },
+  "blocks": [
+    {
+      "id": "b-design-header",
+      "type": "page-header",
+      "props": {
+        "title": "Visual Archive",
+        "subtitle": "Photographic observations, typography artifacts, and design experiments."
+      }
+    },
+    {
+      "id": "b-design-gallery",
+      "type": "design-gallery",
+      "props": {
+        "columns": 3,
+        "lightbox": true
+      }
+    }
+  ]
+}
