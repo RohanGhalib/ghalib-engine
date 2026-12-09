@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     GITHUB_VAULT_REPO: Optional[str] = "RohanGhalib/notes"
     GITHUB_TOKEN: Optional[str] = None
     GITHUB_VAULT_BRANCH: str = "main"
+    # Public GitHub username used for the contributions heatmap
+    GITHUB_USERNAME: str = "RohanGhalib"
     
     # Security: Default master password for protected articles
     ARTICLE_MASTER_PASSWORD: str = "ghalib2026"
@@ -37,6 +39,9 @@ class Settings(BaseSettings):
     
     # Revalidation secret token for webhook pipelines
     REVALIDATE_SECRET: str = "ghalib-gitops-secret-2026"
+
+    # PostgreSQL (db.binghalib.dev / Nest portfolio_db)
+    DATABASE_URL: Optional[str] = None
 
     class Config:
         env_file = str(_BACKEND_DIR / ".env")

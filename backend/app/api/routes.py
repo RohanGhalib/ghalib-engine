@@ -17,6 +17,8 @@ from app.schemas.models import (
 )
 from app.services.content import content_manager
 from app.services.spotify import spotify_service
+from app.services.github_stats import get_contributions
+from app.services.database import db_service
 
 router = APIRouter()
 
@@ -125,6 +127,69 @@ async def get_theme_by_id(theme_id: str):
     if not theme:
         raise HTTPException(status_code=404, detail="Theme not found")
     return theme
+
+# --- GitHub Contributions Heatmap ---
+
+@router.get("/contributions", summary="Last-year GitHub contribution calendar (cached 1h)")
+async def get_contributions_route():
+    data = await get_contributions()
+    if not data:
+        raise HTTPException(status_code=503, detail="Contribution data unavailable")
+    return data
+
+# --- Live PostgreSQL Endpoints (db.binghalib.dev / portfolio_db) ---
+
+class MessageCreate(BaseModel):
+    message: str
+    email: Optional[str] = None
+    article_id: Optional[str] = None
+
+class CommentCreate(BaseModel):
+    article_id: str
+    comment_text: str
+    author_name: Optional[str] = "Anonymous Reader"
+    email: Optional[str] = None
+
+class ReactionCreate(BaseModel):
+    article_id: str
+    reaction_type: str = "clap"
+
+@router.get("/db-health", summary="Check PostgreSQL connection and live tables")
+async def get_db_health():
+    return await db_service.health()
+
+@router.post("/messages", summary="Store contact/feedback message in portfolio_db")
+async def create_message(payload: MessageCreate):
+    if not payload.message or not payload.message.strip():
+        raise HTTPException(status_code=400, detail="Message content cannot be empty.")
+    record = await db_service.insert_message(payload.message, payload.email, payload.article_id)
+    if not record:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+    return {"success": True, "data": record}
+
+@router.get("/comments/{article_id}", summary="Get approved comments for an article")
+async def list_comments(article_id: str):
+    return await db_service.get_approved_comments(article_id)
+
+@router.post("/comments", summary="Submit a comment for moderation")
+async def create_comment(payload: CommentCreate):
+    if not payload.comment_text or not payload.comment_text.strip():
+        raise HTTPException(status_code=400, detail="Comment cannot be empty.")
+    record = await db_service.insert_comment(
+        payload.article_id, payload.comment_text, payload.author_name, payload.email
+    )
+    if not record:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+    return {"success": True, "data": record}
+
+@router.get("/reactions/{article_id}", summary="Get reaction counts for an article")
+async def list_reactions(article_id: str):
+    return await db_service.get_reactions(article_id)
+
+@router.post("/reactions", summary="Record a reaction for an article")
+async def create_reaction(payload: ReactionCreate):
+    totals = await db_service.add_reaction(payload.article_id, payload.reaction_type)
+    return {"success": True, "totals": totals}
 
 # --- Spotify Now Playing ---
 

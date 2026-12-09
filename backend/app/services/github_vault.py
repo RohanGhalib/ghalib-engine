@@ -12,10 +12,6 @@ from app.schemas.models import Article, Project
 logger = logging.getLogger("github_vault_loader")
 
 class GitHubVaultLoader:
-    """
-    High-performance, network-resilient Git & GitHub sync loader.
-    Prioritizes fast local Git CLI pull, with automated remote branch tracking.
-    """
     def __init__(self):
         self.repo = settings.GITHUB_VAULT_REPO
         self.token = settings.GITHUB_TOKEN
@@ -33,7 +29,6 @@ class GitHubVaultLoader:
         )
 
     def sync_from_git(self) -> bool:
-        """Runs 'git pull' inside the vault directory to pull the latest notes."""
         if not (self.vault_dir / ".git").exists():
             return False
         try:
@@ -44,36 +39,36 @@ class GitHubVaultLoader:
                 text=True,
                 timeout=10.0
             )
-            logger.info(f"Git pull output: {res.stdout.strip()}")
             return res.returncode == 0
         except Exception as e:
-            logger.warning(f"Git pull failed or timed out: {e}")
+            logger.warning(f"Git pull failed: {e}")
             return False
 
     def load_vault(self) -> Tuple[Dict[str, Article], Dict[str, str], List[Project]]:
-        """
-        Loads all essays and projects from the vault.
-        Syncs latest changes from GitHub if available.
-        """
-        # Pull latest from GitHub
         self.sync_from_git()
 
         articles_full: Dict[str, Article] = {}
         article_passwords: Dict[str, str] = {}
         projects: List[Project] = []
 
-        # 1. Load essays/
-        vault_essays_dir = self.vault_dir / "essays"
-        if vault_essays_dir.exists():
-            for a_file in vault_essays_dir.glob("*.md"):
+        # Directories to scan for articles (both public essays and cloud private notes)
+        scan_dirs = [
+            (self.vault_dir / "essays", False),
+            (self.vault_dir / "private", True)
+        ]
+
+        for folder, default_locked in scan_dirs:
+            if not folder.exists():
+                continue
+            for a_file in folder.glob("*.md"):
+                if a_file.name.lower() in ("readme.md", "license.md"):
+                    continue
                 try:
                     post = frontmatter.load(a_file)
                     metadata = post.metadata
-                    if metadata.get("private", False) or metadata.get("draft", False):
-                        continue
-
+                    
                     aid = metadata.get("id", a_file.stem)
-                    title = metadata.get("title", a_file.stem)
+                    title = metadata.get("title", a_file.stem.replace("-", " ").title())
                     desc = metadata.get("description", "")
                     published_at = metadata.get("published_at")
                     spotify_id = metadata.get("spotify_track_id")
@@ -82,13 +77,14 @@ class GitHubVaultLoader:
                     tags = metadata.get("tags", [])
                     stickers = metadata.get("stickers", [])
 
-                    is_locked = False
+                    # Security / Password detection:
+                    # Notes in /private/ or marked protected: true / password: "..." are password locked
+                    is_locked = default_locked or metadata.get("protected", False) or bool(metadata.get("password"))
+                    
                     article_pw = metadata.get("password")
                     if article_pw:
-                        is_locked = True
                         article_passwords[aid] = str(article_pw).strip()
-                    elif metadata.get("protected", False):
-                        is_locked = True
+                    elif is_locked:
                         article_passwords[aid] = settings.ARTICLE_MASTER_PASSWORD
 
                     body_md = post.content.strip()
@@ -112,22 +108,27 @@ class GitHubVaultLoader:
                 except Exception as e:
                     logger.error(f"Error parsing article {a_file.name}: {e}")
 
-        # 2. Load projects/
+        # Load projects/
         vault_projects_dir = self.vault_dir / "projects"
         if vault_projects_dir.exists():
             for p_file in vault_projects_dir.glob("*.md"):
+                if p_file.name.lower() in ("readme.md", "license.md"):
+                    continue
                 try:
                     post = frontmatter.load(p_file)
                     metadata = post.metadata
-                    if metadata.get("private", False) or metadata.get("draft", False):
-                        continue
-
                     pid = metadata.get("id", p_file.stem)
                     title = metadata.get("title", p_file.stem)
                     desc = metadata.get("description", "")
                     url = metadata.get("url", "#")
                     github_url = metadata.get("github_url")
                     tags = metadata.get("tags", [])
+                    category = metadata.get("category", "software")
+                    size = metadata.get("size", "small")
+                    cover_image = metadata.get("cover_image")
+                    year = str(metadata.get("year")) if metadata.get("year") else None
+                    role = metadata.get("role")
+                    stats = metadata.get("stats")
                     bg_class = metadata.get("bg_class") or metadata.get("bgClass")
                     accent_color = metadata.get("accent_color") or metadata.get("accentColor")
                     featured = metadata.get("featured", True)
@@ -143,6 +144,12 @@ class GitHubVaultLoader:
                         url=url,
                         github_url=github_url,
                         tags=tags,
+                        category=category,
+                        size=size,
+                        cover_image=cover_image,
+                        year=year,
+                        role=role,
+                        stats=stats,
                         bgClass=bg_class,
                         accentColor=accent_color,
                         featured=featured,

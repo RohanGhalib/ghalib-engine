@@ -1,23 +1,16 @@
 {
-  "theme": "urdu-editorial",
+  "theme": "mono",
   "meta": {
-    "title": "Essays & Articles | Rohan Ghalib",
-    "description": "Thoughts on Nastaliq typography, heritage aesthetics, and server systems."
+    "title": "Writing — Rohan Ghalib",
+    "description": "Notes on engineering, typography, philosophy, and software craft."
   },
   "blocks": [
-    {
-      "id": "b-articles-header",
-      "type": "page-header",
-      "props": {
-        "title": "Writings & Thoughts",
-        "subtitle": "Notes on design history, typography, philosophy, and software craft."
-      }
-    },
     {
       "id": "b-articles-all",
       "type": "article-list",
       "props": {
-        "showAudioPlayers": true,
+        "heading": "Writing",
+        "showSearch": true,
         "limit": 50
       }
     }

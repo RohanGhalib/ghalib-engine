@@ -7,6 +7,7 @@ import httpx
 from app.core.config import settings
 from app.schemas.models import SpotifyTrack
 from app.services.color import extract_accent_color
+from app.services.database import db_service
 
 logger = logging.getLogger("spotify_service")
 
@@ -111,16 +112,30 @@ class SpotifyService:
                 )
 
                 if response.status_code in (204, 202) or response.status_code >= 400:
-                    track = SpotifyTrack(
-                        isPlaying=False,
-                        wasListening=bool(self._cached_track and self._cached_track.title),
-                        title=self._cached_track.title if self._cached_track else None,
-                        artist=self._cached_track.artist if self._cached_track else None,
-                        album=self._cached_track.album if self._cached_track else None,
-                        albumImageUrl=self._cached_track.albumImageUrl if self._cached_track else "/sajnicover.png",
-                        songUrl=self._cached_track.songUrl if self._cached_track else None,
-                        accentColor=self._cached_track.accentColor if self._cached_track else "#810100",
-                    )
+                    last_db = await db_service.get_setting("last_played_song")
+                    if last_db and isinstance(last_db, dict):
+                        track = SpotifyTrack(
+                            isPlaying=False,
+                            wasListening=True,
+                            title=last_db.get("title"),
+                            artist=last_db.get("artist"),
+                            album=last_db.get("album"),
+                            albumImageUrl=last_db.get("albumImageUrl") or "/sajnicover.png",
+                            songUrl=last_db.get("songUrl"),
+                            durationMs=last_db.get("durationMs") or 0,
+                            accentColor=last_db.get("accentColor") or "#810100",
+                        )
+                    else:
+                        track = SpotifyTrack(
+                            isPlaying=False,
+                            wasListening=bool(self._cached_track and self._cached_track.title),
+                            title=self._cached_track.title if self._cached_track else None,
+                            artist=self._cached_track.artist if self._cached_track else None,
+                            album=self._cached_track.album if self._cached_track else None,
+                            albumImageUrl=self._cached_track.albumImageUrl if self._cached_track else "/sajnicover.png",
+                            songUrl=self._cached_track.songUrl if self._cached_track else None,
+                            accentColor=self._cached_track.accentColor if self._cached_track else "#810100",
+                        )
                     self._cached_track = track
                     self._last_fetched_time = now
                     return track
@@ -151,6 +166,24 @@ class SpotifyService:
                     durationMs=item.get("duration_ms", 0),
                     accentColor=accent_color
                 )
+                track_changed = (
+                    not self._cached_track
+                    or self._cached_track.title != track.title
+                    or self._cached_track.artist != track.artist
+                )
+                if track_changed and track.title:
+                    await db_service.upsert_setting(
+                        "last_played_song",
+                        {
+                            "title": track.title,
+                            "artist": track.artist,
+                            "album": track.album,
+                            "albumImageUrl": track.albumImageUrl,
+                            "songUrl": track.songUrl,
+                            "durationMs": track.durationMs,
+                            "accentColor": track.accentColor,
+                        },
+                    )
                 self._cached_track = track
                 self._last_fetched_time = now
                 return track

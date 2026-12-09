@@ -1,23 +1,15 @@
 {
-  "theme": "urdu-editorial",
+  "theme": "mono",
   "meta": {
-    "title": "The Bookshelf | Rohan Ghalib",
-    "description": "3D interactive library shelf of formative books and reading notes."
+    "title": "Bookshelf — Rohan Ghalib",
+    "description": "Formative books and reading notes."
   },
   "blocks": [
     {
-      "id": "b-books-header",
-      "type": "page-header",
-      "props": {
-        "title": "The Library",
-        "subtitle": "Spines, textures, and formative readings that shape my thinking."
-      }
-    },
-    {
-      "id": "b-bookshelf-3d",
+      "id": "b-bookshelf",
       "type": "bookshelf-full",
       "props": {
-        "interactive3D": true,
+        "heading": "Bookshelf",
         "defaultFilter": "All"
       }
     }

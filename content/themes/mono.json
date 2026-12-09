@@ -1,0 +1,22 @@
+{
+  "id": "mono",
+  "name": "Monochrome",
+  "mode": "dark",
+  "colors": {
+    "background": "#000000",
+    "foreground": "#ffffff",
+    "primary": "#e4e4e7",
+    "secondary": "#d4d4d4",
+    "muted": "#71717a",
+    "accent": "#6366f1",
+    "cardBg": "#09090b",
+    "elevated": "#18181b",
+    "cardBorder": "rgba(255, 255, 255, 0.08)",
+    "borderColor": "rgba(255, 255, 255, 0.06)"
+  },
+  "fonts": {
+    "body": "'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "heading": "'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  }
+}

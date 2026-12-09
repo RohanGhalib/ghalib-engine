@@ -1,62 +1,44 @@
 {
-  "theme": "urdu-editorial",
+  "theme": "mono",
   "meta": {
-    "title": "Rohan Ghalib | Designer & Full-Stack Developer",
-    "description": "Personal portfolio, server-driven UI, and essays of Muhammad Rohan Ghalib."
+    "title": "Rohan Ghalib",
+    "description": "Designer & Full-Stack Developer from Bahawalpur."
   },
   "blocks": [
     {
       "id": "b-hero",
       "type": "hero",
       "props": {
-        "logoSrc": "/logo.svg",
-        "quote": "YOU ARE THE WAY & THE WAYFARERS.",
-        "quoteUrdu": "تو ہی منزل ہے اور تو ہی مسافر۔"
+        "showClock": true,
+        "asciiSrc": "/cover-ascii.ans"
       }
     },
     {
       "id": "b-bio",
       "type": "about-bio",
-      "props": {
-        "imageSrc": "/rohan.png",
-        "name": "Muhammad Rohan Ghalib",
-        "urduAlias": "پیار سے غالب کہتے ہیں۔",
-        "showLayers": true
-      }
+      "props": {}
     },
     {
-      "id": "b-skills",
-      "type": "skills-marquee",
-      "props": {
-        "speed": "normal"
-      }
+      "id": "b-contributions",
+      "type": "github-contributions",
+      "props": {}
     },
     {
       "id": "b-featured-projects",
       "type": "project-grid",
       "props": {
         "heading": "Selected Works",
-        "limit": 3,
-        "viewAllUrl": "/projects"
-      }
-    },
-    {
-      "id": "b-featured-books",
-      "type": "bookshelf-preview",
-      "props": {
-        "heading": "From The Bookshelf",
-        "subheading": "Physical spines, intellectual companions",
         "limit": 4,
-        "viewAllUrl": "/bookshelf"
+        "viewAllUrl": "/projects"
       }
     },
     {
       "id": "b-featured-articles",
       "type": "article-list",
       "props": {
-        "heading": "Recent Essays",
-        "limit": 2,
-        "viewAllUrl": "/articles"
+        "heading": "Writing",
+        "limit": 4,
+        "viewAllUrl": "/writing"
       }
     }
   ]

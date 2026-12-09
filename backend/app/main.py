@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import logging
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,10 +7,20 @@ from fastapi.responses import JSONResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import settings
 from app.api.routes import router as api_router
+from app.services.database import db_service
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await db_service.connect()
+    try:
+        yield
+    finally:
+        await db_service.disconnect()
 
 logger = logging.getLogger("portfolio")
 
@@ -37,6 +48,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 app = FastAPI(
     title="Rohan Ghalib Portfolio - SDUI Engine",
+    lifespan=lifespan,
     description=(
         "Automated, Git-Ops driven Headless Portfolio API and Server-Driven UI (SDUI) architecture. "
         "Articles can be individually password-protected via frontmatter.\n\n"
@@ -55,6 +67,7 @@ app = FastAPI(
 # --- Attach Rate Limiter ---
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 
 # --- Security Headers ---
 app.add_middleware(SecurityHeadersMiddleware)
@@ -74,6 +87,9 @@ app.add_middleware(
 # --- Static Public Assets ---
 if settings.PUBLIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(settings.PUBLIC_DIR)), name="static")
+    books_dir = settings.PUBLIC_DIR / "books"
+    if books_dir.exists():
+        app.mount("/books", StaticFiles(directory=str(books_dir)), name="books")
 
 # --- API Routes ---
 app.include_router(api_router, prefix="/api")

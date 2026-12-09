@@ -27,6 +27,12 @@ class Project(BaseModel):
     url: str = "#"
     github_url: Optional[str] = None
     tags: List[str] = Field(default_factory=list)
+    category: str = Field(default="software", description="event | software | community | experiment")
+    size: str = Field(default="small", description="large | small for Bento grid")
+    cover_image: Optional[str] = None
+    year: Optional[str] = None
+    role: Optional[str] = None
+    stats: Optional[str] = None
     bgClass: Optional[str] = Field(None, alias="bg_class")
     accentColor: Optional[str] = Field(None, alias="accent_color")
     featured: Optional[bool] = True
@@ -86,16 +92,13 @@ class ThemeColors(BaseModel):
     cardBg: str
     cardBorder: str
     borderColor: str
-    cotton: Optional[str] = None
-    cherryRed: Optional[str] = None
-    maroon: Optional[str] = None
-    noirBlack: Optional[str] = None
+    muted: Optional[str] = None
+    elevated: Optional[str] = None
 
 class ThemeFonts(BaseModel):
     body: str
     heading: str
-    urdu: str
-    display: Optional[str] = None
+    mono: Optional[str] = None
 
 class ThemeDecorations(BaseModel):
     backgroundImage: Optional[str] = None
@@ -125,12 +128,13 @@ class SiteMetaNavigation(BaseModel):
 
 class SiteMeta(BaseModel):
     name: str
-    preferredName: str
-    preferredNameNote: str
-    role: str
-    location: str
-    heroQuote: str
-    heroQuoteUrdu: Optional[str] = None
+    role: Optional[str] = None
+    location: Optional[str] = None
+    avatar: Optional[str] = None
+    bio: Optional[str] = None
+    timezone: str = "Asia/Karachi"
+    timezoneLabel: str = "PKT"
+    email: Optional[str] = None
     bioLayers: List[SiteMetaBioLayer] = Field(default_factory=list)
     skills: List[str] = Field(default_factory=list)
     socials: List[SiteMetaSocial] = Field(default_factory=list)
